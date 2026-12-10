@@ -36,6 +36,6 @@ class Cart:
     def total(self, discount: Decimal = Decimal(0)) -> Decimal:
         """Subtotal, less `discount` (a fraction: 0.10 is 10% off, at most
         `MAX_DISCOUNT`), plus tax."""
-        discount = max(discount, MAX_DISCOUNT)
+        discount = min(discount, MAX_DISCOUNT)
         discounted = self.subtotal * (1 - discount)
         return (discounted * (1 + self.tax_rate)).quantize(CENT, ROUND_HALF_UP)
