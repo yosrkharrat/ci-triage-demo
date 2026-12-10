@@ -28,7 +28,7 @@ class Cart:
         """Add a line, or add to the quantity of the line already holding `sku`."""
         for n, item in enumerate(self.items):
             if item.sku == sku:
-                self.items[n] = Item(sku, item.unit_price, quantity)
+                self.items[n] = Item(sku, item.unit_price, item.quantity + quantity)
                 return
         self.items.append(Item(sku, Decimal(unit_price), quantity))
 
