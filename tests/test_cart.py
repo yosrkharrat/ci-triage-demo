@@ -24,3 +24,7 @@ def test_total_applies_a_discount_before_tax():
 
 def test_an_empty_cart_costs_nothing():
     assert Cart().total() == Decimal("0.00")
+
+
+def test_a_discount_is_capped_at_half():
+    assert make_cart().total(discount=Decimal("0.80")) == Decimal("19.80")
