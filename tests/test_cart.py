@@ -24,3 +24,10 @@ def test_total_applies_a_discount_before_tax():
 
 def test_an_empty_cart_costs_nothing():
     assert Cart().total() == Decimal("0.00")
+
+
+def test_adding_a_sku_again_adds_to_its_line():
+    cart = make_cart()
+    cart.add("tea", "8.00", quantity=2)
+    assert len(cart.items) == 2
+    assert cart.subtotal == Decimal("49.00")
