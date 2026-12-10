@@ -25,6 +25,11 @@ class Cart:
     tax_rate: Decimal = Decimal("0.20")
 
     def add(self, sku: str, unit_price: str, quantity: int = 1) -> None:
+        """Add a line, or add to the quantity of the line already holding `sku`."""
+        for n, item in enumerate(self.items):
+            if item.sku == sku:
+                self.items[n] = Item(sku, item.unit_price, quantity)
+                return
         self.items.append(Item(sku, Decimal(unit_price), quantity))
 
     @property
